@@ -1,0 +1,14 @@
+{
+  "name": "merit-gg-discord-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Merit.gg India Discord Bot (!pug, !veto, !merit, !tryout) wired to the Merit.gg REST API",
+  "scripts": {
+    "start": "node src/bot.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7"
+  }
+}
