@@ -14,8 +14,35 @@
 4. **2D Tactical Whiteboard & Timestamped VOD Coaching:** HTML5 Canvas top-down arenas (`Ilios`, `King's Row`, `Ascent`, `Shin-Shibuya`), draggable hero/agent tokens, dive arrows, freehand pen, ult/smoke zones, 1-click PNG Playbook Card export, and SQLite-synced timestamped VOD notes.
 5. **Discord Bot Scaffold:** Ready-to-run bot in `discord-bot/` plus in-app live simulator.
 
-## Quick Launch (Windows PowerShell 5.1)
-```powershell
-.\start-merit-gg.ps1
+## Folder Structure
+```text
+merit-gg-india/
+├── client/          # React 19 + Vite 6 + Tailwind CSS v4 SPA & tactical canvas
+├── server/          # Express 5 + Node native node:sqlite (WAL) + Glicko-2 + Blind Tryouts
+├── discord-bot/     # discord.js v14 scaffold (!merit, !pug, !veto, !tryout)
+├── start-merit-gg.ps1
+├── docs/patches/    # Per-release patch logs
+├── CHANGELOG.md
+└── LICENSE
 ```
-Opens on `http://127.0.0.1:4248`.
+
+## Setup, Build & Test (Windows PowerShell 5.1)
+
+Requires **Node.js 22.5+** (for built-in `node:sqlite`).
+
+```powershell
+# Install & build server + client
+Set-Location .\server; npm install; npm run build
+Set-Location ..\client; npm install; npm run build
+Set-Location ..
+
+# Launch locally on http://127.0.0.1:4248
+powershell -ExecutionPolicy Bypass -File .\start-merit-gg.ps1
+
+# Run backend test suite (17 tests: Glicko-2, 403 BLIND_LOCKED, CSV & XSS defenses)
+Set-Location .\server; npm test
+```
+
+## Changelog & License
+- **Changelog:** [CHANGELOG.md](./CHANGELOG.md) · [docs/patches/README.md](./docs/patches/README.md)
+- **License:** [MIT License](./LICENSE)
